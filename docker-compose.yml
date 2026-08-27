@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_USER: admin_db
+      POSTGRES_PASSWORD: "1234"
+      POSTGRES_DB: inscripciones_db
+    volumes:
+      - ./db.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public_html:/var/www/html/public_html
+      - ./cgi-bin:/var/www/html/cgi-bin
+    depends_on:
+      - db

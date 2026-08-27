@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumnos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="../index.html" class="btn-nav">Volver al Formulario</a>
+        </nav>
+
+        <h2>Gestion de Alumnos</h2>
+        <table id="alumnosTable">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Carrera</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+
+        <div id="editPanel">
+            <h3>Editar Alumno</h3>
+            <form id="editForm">
+                <input type="hidden" id="edit_id">
+
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="edit_nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="edit_email" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefono</label>
+                    <input type="tel" id="edit_telefono" required>
+                </div>
+                <div class="form-group">
+                    <label>Nacionalidad</label>
+                    <select id="edit_nacionalidad" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Carrera</label>
+                    <select id="edit_carrera" required></select>
+                </div>
+
+                <div class="edit-actions">
+                    <button type="submit" class="btn-save">Guardar Cambios</button>
+                    <button type="button" class="btn-cancel" onclick="cerrarEdicion()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>
